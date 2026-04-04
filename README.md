@@ -12,7 +12,7 @@ cd my-app
 ## Step 2: Install FastAPI Dependencies Locally
 
 ```bash
-pip install fastapi uvicorn
+pip install fastapi uvicorn mangum
 ```
 
 ---
@@ -23,12 +23,15 @@ Create this file: `api/index.py`
 
 ```python
 from fastapi import FastAPI
+from mangum import Mangum
 
 app = FastAPI()
 
 @app.get("/api/hello")
-def hello():
-    return {"message": "Hello from FastAPI!"}
+def hello_world():
+    return {"message": "Hello from FastAPI backend!"}
+
+handler = Mangum(app, lifespan="off")
 ```
 
 Create this file: `api/requirements.txt`
@@ -36,6 +39,7 @@ Create this file: `api/requirements.txt`
 ```
 fastapi
 uvicorn
+mangum
 ```
 
 > Note: Vercel reads `requirements.txt` from the `api/` folder automatically for Python serverless functions.
